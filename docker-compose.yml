@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: shield-auth
+    ports:
+      - "8080:8080"
+    restart: always
+    env_file: .env
+    networks:
+      - postgres_default
+      - redis_default
+
+networks:
+  postgres_default:
+    external: true
+  redis_default:
+    external: true
